@@ -1,0 +1,13 @@
+# Library Management System — Python dependencies
+#
+# This project uses ONLY the Python standard library.
+# No external packages need to be installed to RUN the app.
+#
+# To build the Windows .exe yourself, install PyInstaller:
+#   pip install pyinstaller
+#
+# Then run:
+#   pyinstaller --onefile --windowed --paths . --name LibraryManagementSystem main.py
+#
+# Or push to GitHub and let the Actions workflow build it for you.
+# See .github/workflows/build.yml

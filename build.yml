@@ -1,0 +1,51 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install PyInstaller
+        run: pip install pyinstaller
+
+      - name: Build EXE
+        run: >
+          pyinstaller
+          --onefile
+          --windowed
+          --paths .
+          --hidden-import database
+          --hidden-import database.db_manager
+          --hidden-import logic
+          --hidden-import logic.auth
+          --hidden-import logic.book_manager
+          --hidden-import logic.member_manager
+          --hidden-import logic.transaction_manager
+          --hidden-import logic.report_manager
+          --hidden-import gui
+          --hidden-import gui.dashboard
+          --hidden-import gui.book_screen
+          --hidden-import gui.member_screen
+          --hidden-import gui.issue_return_screen
+          --hidden-import gui.reports_screen
+          --name LibraryManagementSystem
+          main.py
+
+      - name: Upload EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LibraryManagementSystem-exe
+          path: dist/LibraryManagementSystem.exe
+          retention-days: 30
